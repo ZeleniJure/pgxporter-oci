@@ -17,7 +17,7 @@ name: pgxporter-oci
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -51,7 +51,7 @@ services:
   # postgres entrypoint. Subsequent boots see a populated PGDATA and skip
   # straight to `exec docker-entrypoint.sh postgres`.
   postgres-replica:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     depends_on:
       postgres:
         condition: service_healthy
@@ -118,7 +118,7 @@ services:
   # uniformly flatlined at zero. Costs effectively nothing. For real
   # workload-shaped traffic, use `just load` (the pgbench service below).
   pgpoke:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     depends_on:
       postgres:
         condition: service_healthy
@@ -139,7 +139,7 @@ services:
   # `demo.widgets` table so pg_stat_user_tables and pg_stat_statements show
   # recognizable application-shaped queries rather than just pgbench's.
   pgbench:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     profiles: ["load"]
     depends_on:
       postgres:
